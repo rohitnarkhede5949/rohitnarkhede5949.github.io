@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit Avinash Narkhede | Test Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: {
+              dark: '#090D16',
+              card: '#111827',
+              border: '#1E293B',
+              light: '#F8FAFC',
+              lightCard: '#FFFFFF',
+            },
+            accent: {
+              emerald: '#10B981',
+              cyan: '#06B6D4',
+              violet: '#8B5CF6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { transition: background-color 0.25s ease, color 0.25s ease; }
+    .bg-grid-dark {
+      background-image: linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .bg-grid-light {
+      background-image: linear-gradient(to right, rgba(203, 213, 225, 0.45) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(203, 213, 225, 0.45) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .glass-panel { backdrop-filter: blur(12px); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #090D16; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #10B981; }
+  </style>
+</head>
+<body class="bg-canvas-light text-slate-900 dark:bg-canvas-dark dark:text-slate-100 bg-grid-light dark:bg-grid-dark min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#090D16]/85 glass-panel">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-lg shadow-emerald-500/20">
+          RN
+        </div>
+        <div>
+          <span class="font-bold tracking-tight text-sm sm:text-base block leading-none">Rohit Avinash Narkhede</span>
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mt-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Test Engineer
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#capabilities" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Capabilities</a>
+        <a href="#tech-matrix" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Tech Matrix</a>
+        <a href="#projects" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Enterprise Work</a>
+        <a href="#contact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggle" aria-label="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 hover:border-emerald-500/50 transition cursor-pointer">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+
+    <!-- HERO BENTO GRID -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-7 sm:p-10 shadow-sm flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 mb-6">
+            <span>●</span> TEST ENGINEER · AI-DRIVEN & AGENTIC QA
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-5">
+            Engineering release confidence through <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500">intelligent automation.</span>
+          </h1>
+
+          <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+            I’m <strong class="text-slate-900 dark:text-white font-semibold">Rohit Avinash Narkhede</strong>, a Test Engineer (<span class="font-mono text-sm text-emerald-600 dark:text-emerald-400">B.Sc. Computer Science</span>) with <strong class="text-slate-900 dark:text-white font-semibold">4.3+ years</strong> of experience architecting Playwright & TypeScript frameworks, validating microservices APIs, executing end-to-end functional testing, and building Gemini & Copilot-powered QA workbenches.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#projects" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition inline-flex items-center gap-2">
+            Inspect Enterprise Work <span>→</span>
+          </a>
+          <button onclick="downloadResumePDF()" class="px-5 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 text-sm font-semibold transition inline-flex items-center gap-2 cursor-pointer">
+            Download Resume <span>↓</span>
+          </button>
+          <a href="#contact" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-sm font-semibold transition">
+            Initiate Handshake
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive QA Console + 4-Card Bento Metrics -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-200 p-5 font-mono text-xs shadow-xl flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 text-slate-400 text-[11px]">rohit-qa-runner ~ zsh</span>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">PASSING</span>
+            </div>
+
+            <div id="consoleOutput" class="space-y-2 leading-relaxed">
+              <p class="text-slate-400">$ npx playwright test --project=chromium-enterprise</p>
+              <p class="text-emerald-400">✓ [AI-Agent] Parsed 24 requirements → BVA matrix synthesized</p>
+              <p class="text-cyan-400">✓ [UI-E2E] 48/48 cross-browser specs verified on BrowserStack</p>
+              <p class="text-violet-400">✓ [API-Contract] Schema & idempotency checks passed (Newman)</p>
+              <p class="text-slate-300">→ Go/No-Go Release Gate: <span class="text-emerald-400 font-bold">APPROVED (0 Critical Defects)</span></p>
+            </div>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+            <button onclick="switchConsole('ai')" class="console-tab px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] cursor-pointer">AI Workbench</button>
+            <button onclick="switchConsole('ui')" class="console-tab px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-white border border-slate-800 text-[11px] cursor-pointer">Playwright UI</button>
+            <button onclick="switchConsole('api')" class="console-tab px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-white border border-slate-800 text-[11px] cursor-pointer">API & Contracts</button>
+            <button onclick="switchConsole('stlc')" class="console-tab px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-white border border-slate-800 text-[11px] cursor-pointer">STLC & Splunk</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4">
+            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 uppercase">Experience</span>
+            <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">4.3+ Yrs</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Enterprise QA & Automation</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4">
+            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 uppercase">Education</span>
+            <p class="text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">B.Sc. CS</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Computer Science Graduate</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4">
+            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 uppercase">Core Stack</span>
+            <p class="text-sm font-bold text-cyan-600 dark:text-cyan-400 mt-1.5">Playwright + TS</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">UI, API & Functional QA</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4">
+            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 uppercase">AI Innovation</span>
+            <p class="text-sm font-bold text-violet-600 dark:text-violet-400 mt-1.5">Gemini + Copilot</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Agentic STLC & BVA</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: WHAT I DO (5 SEPARATE PILLARS) -->
+    <section id="capabilities" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+        <div>
+          <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider uppercase">01 // Core Engineering Pillars</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">What I Do</h2>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+          Combining deterministic test automation and deep functional testing with LLM-driven quality workflows.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Pillar 1: AI-Driven & Agentic QA -->
+        <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-7 hover:border-violet-500/60 transition shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-11 h-11 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 font-mono font-bold">AI</span>
+            <span class="font-mono text-xs text-slate-400">PILLAR_01</span>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition">
+            AI-Driven & Agentic QA Engineering
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+            Designing LLM-powered QA workbenches using the <strong>Gemini API</strong>, <strong>GitHub Copilot</strong>, and structured prompt engineering to automate requirement extraction, BVA test data generation, Playwright/Postman script creation, root-cause defect triage, and Go/No-Go release reporting.
+          </p>
+        </article>
+
+        <!-- Pillar 2: UI & Cross-Browser Automation -->
+        <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-7 hover:border-emerald-500/60 transition shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-mono font-bold">UI</span>
+            <span class="font-mono text-xs text-slate-400">PILLAR_02</span>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">
+            UI & Cross-Browser Automation
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+            <strong>4.3+ years</strong> of hands-on experience architecting and maintaining scalable E2E automation frameworks using <strong>Playwright</strong>, <strong>TypeScript</strong>, and <strong>BrowserStack</strong> for cross-browser and device coverage.
+          </p>
+        </article>
+
+        <!-- Pillar 3: API & Contract Validation -->
+        <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-7 hover:border-cyan-500/60 transition shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400 font-mono font-bold">API</span>
+            <span class="font-mono text-xs text-slate-400">PILLAR_03</span>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition">
+            API & Contract Validation
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+            Microservices testing, schema validation, idempotency verification, and CI/CD execution using <strong>Postman</strong>, <strong>Newman CLI</strong>, <strong>Playwright (APIRequestContext)</strong>, and <strong>REST Assured</strong>.
+          </p>
+        </article>
+
+        <!-- Pillar 4: Dedicated Functional Testing Pillar -->
+        <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-7 hover:border-blue-500/60 transition shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 font-mono font-bold">FT</span>
+            <span class="font-mono text-xs text-slate-400">PILLAR_04</span>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+            Functional & Manual Testing Excellence
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
+            Deep domain-driven validation across web and enterprise workflows ensuring business logic accuracy, edge-case resilience, and seamless end-user journeys prior to release.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Functional & E2E</span>
+            <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Regression & Smoke</span>
+            <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Sanity & UAT</span>
+            <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Exploratory & Ad-hoc</span>
+            <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">BVA & Equivalence Partitioning</span>
+          </div>
+        </article>
+
+        <!-- Pillar 5: Agile STLC, Documentation & Release Quality -->
+        <article class="group md:col-span-2 lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-7 hover:border-amber-500/60 transition shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 font-mono font-bold">QA</span>
+            <span class="font-mono text-xs text-slate-400">PILLAR_05</span>
+          </div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">
+            Agile STLC, Documentation & Release Quality
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+            End-to-end quality governance across Agile sprints, authoring <strong>IEEE 829</strong> test plans, maintaining bi-directional <strong>Requirements Traceability Matrices (RTM)</strong>, conducting backend log troubleshooting with <strong>Splunk</strong>, and managing defect lifecycles using <strong>Jira, Zephyr, TestRail, Confluence, and Excel</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE TECH STACK & TOOLS MATRIX -->
+    <section id="tech-matrix" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+        <div>
+          <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider uppercase">02 // Filterable Arsenal</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Tech Stack & Tools</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="filterButtons">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-600 text-white transition cursor-pointer">ALL (6)</button>
+          <button data-filter="ai" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition cursor-pointer">AI & Agentic QA</button>
+          <button data-filter="ui" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer">UI Automation</button>
+          <button data-filter="api" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer">API Testing</button>
+          <button data-filter="functional" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer">Functional Testing</button>
+          <button data-filter="cicd" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer">CI/CD & Logs</button>
+          <button data-filter="mgmt" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition cursor-pointer">Agile & STLC</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="techGrid">
+        <!-- AI & Agentic QA (Includes Copilot) -->
+        <div data-category="ai" class="tech-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+            <h3 class="font-bold text-base">AI & Agentic QA Engineering</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">Gemini API</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">GitHub Copilot</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">Prompt Engineering</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">BVA Test Data Synthesis</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">Automated Defect Triage</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">Go/No-Go Reporting</span>
+          </div>
+        </div>
+
+        <!-- UI Automation -->
+        <div data-category="ui" class="tech-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <h3 class="font-bold text-base">UI Automation & Engineering</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Playwright</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">TypeScript</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">JavaScript (ES6+)</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">BrowserStack</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Page Object Model (POM)</span>
+          </div>
+        </div>
+
+        <!-- API Testing -->
+        <div data-category="api" class="tech-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+            <h3 class="font-bold text-base">API Testing & Contract Validation</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Postman</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Newman CLI</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">APIRequestContext</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">REST Assured</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">JSON Schema & Idempotency</span>
+          </div>
+        </div>
+
+        <!-- Functional Testing Skill Set -->
+        <div data-category="functional" class="tech-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            <h3 class="font-bold text-base">Functional & Manual Testing</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Functional Testing</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Regression & Smoke</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Sanity & UAT Testing</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">Exploratory & Ad-hoc</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">BVA & Equivalence Partitioning</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">End-to-End Integration</span>
+          </div>
+        </div>
+
+        <!-- CI/CD & Logs -->
+        <div data-category="cicd" class="tech-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <h3 class="font-bold text-base">CI/CD, Monitoring & Version Control</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">Git</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">GitHub & Actions</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">Splunk Log Analysis</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">CI/CD Test Gates</span>
+          </div>
+        </div>
+
+        <!-- Agile & STLC -->
+        <div data-category="mgmt" class="tech-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <h3 class="font-bold text-base">Test, Defect & Agile Management</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Jira</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Zephyr</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">TestRail</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Confluence</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Microsoft Excel</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">IEEE 829 Documentation</span>
+            <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Bi-Directional RTM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ENTERPRISE PROJECT EXPERIENCE -->
+    <section id="projects" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+        <div>
+          <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider uppercase">03 // Production & Lab Execution</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Enterprise Project Experience</h2>
+        </div>
+        <a href="https://github.com/rohitnarkhede5949" target="_blank" rel="noopener" class="font-mono text-xs text-emerald-600 dark:text-emerald-400 hover:underline">
+          github.com/rohitnarkhede5949 ↗
+        </a>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Project 1 -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-7 sm:p-8 hover:border-emerald-500/50 transition shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">ENTERPRISE RELEASE</span>
+                <span class="font-mono text-xs text-slate-400">PLAYWRIGHT · TYPESCRIPT · BROWSERSTACK · SPLUNK</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold">Enterprise Cross-Browser & E2E Automation Framework</h3>
+            </div>
+            <a href="https://github.com/rohitnarkhede5949" target="_blank" rel="noopener" class="self-start px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white transition inline-flex items-center gap-1.5">
+              GitHub Repo ↗
+            </a>
+          </div>
+
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+            Owned end-to-end functional, smoke, and automated regression quality across sprint releases, scaling modular Page Object Model (POM) suites in Playwright & TypeScript across desktop and mobile viewports on BrowserStack.
+          </p>
+
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">▹</span> Architected reusable Playwright & TypeScript POM fixtures reducing regression execution time across sprint cycles.</li>
+            <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">▹</span> Executed cross-browser compatibility suites on BrowserStack and performed backend log triage via Splunk.</li>
+            <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">▹</span> Maintained IEEE 829 test plans, bi-directional RTMs, and audit-ready execution runs in TestRail & Zephyr.</li>
+            <li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">▹</span> Managed end-to-end defect lifecycles in Jira with reproducible traces, network HAR logs, and root-cause notes.</li>
+          </ul>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-7 sm:p-8 hover:border-violet-500/50 transition shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">AI & AGENTIC QA</span>
+                <span class="font-mono text-xs text-slate-400">GEMINI API · GITHUB COPILOT · PROMPT ENGINEERING · PLAYWRIGHT</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold">LLM-Powered Agentic QA Engineering Workbench</h3>
+            </div>
+            <a href="https://github.com/rohitnarkhede5949" target="_blank" rel="noopener" class="self-start px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-violet-600 hover:text-white transition inline-flex items-center gap-1.5">
+              GitHub Repo ↗
+            </a>
+          </div>
+
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+            Designed a structured prompt-engineered QA workbench leveraging the Gemini API and GitHub Copilot to accelerate STLC deliverables from raw user stories to executable test scripts and release sign-off reports.
+          </p>
+
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-start gap-2"><span class="text-violet-500 font-bold">▹</span> Automated requirement extraction and Boundary Value Analysis (BVA) test data matrix generation.</li>
+            <li class="flex items-start gap-2"><span class="text-violet-500 font-bold">▹</span> Generated boilerplate Playwright TypeScript specs and Postman collections directly from acceptance criteria.</li>
+            <li class="flex items-start gap-2"><span class="text-violet-500 font-bold">▹</span> Built AI-assisted root-cause defect classification workflows summarizing Splunk error logs for triage.</li>
+            <li class="flex items-start gap-2"><span class="text-violet-500 font-bold">▹</span> Automated structured Go/No-Go release readiness summaries mapped to Confluence & Excel RTM metrics.</li>
+          </ul>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-7 sm:p-8 hover:border-cyan-500/50 transition shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">API & MICROSERVICES</span>
+                <span class="font-mono text-xs text-slate-400">POSTMAN · NEWMAN CLI · APIREQUESTCONTEXT · REST ASSURED</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold">Microservices API & Contract Validation Suite</h3>
+            </div>
+            <a href="https://github.com/rohitnarkhede5949" target="_blank" rel="noopener" class="self-start px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-cyan-600 hover:text-white transition inline-flex items-center gap-1.5">
+              GitHub Repo ↗
+            </a>
+          </div>
+
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+            Engineered automated REST API validation suites verifying payload schemas, idempotency keys, authentication tokens, and fault-tolerance contracts inside CI/CD pipelines.
+          </p>
+
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-start gap-2"><span class="text-cyan-500 font-bold">▹</span> Validated strict JSON schema compliance, HTTP status contracts, and negative boundary payloads.</li>
+            <li class="flex items-start gap-2"><span class="text-cyan-500 font-bold">▹</span> Verified idempotency replay protection and concurrency edge cases across transactional endpoints.</li>
+            <li class="flex items-start gap-2"><span class="text-cyan-500 font-bold">▹</span> Integrated headless Postman collections via Newman CLI and Playwright APIRequestContext into CI gates.</li>
+            <li class="flex items-start gap-2"><span class="text-cyan-500 font-bold">▹</span> Maintained REST Assured regression suites for backend service-to-service integration verification.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CONTACT / HANDSHAKE TERMINAL -->
+    <section id="contact" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-8 sm:p-12 relative overflow-hidden">
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider uppercase">04 // Open To QA & SDET Roles</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 mb-4">
+          Let’s ship resilient software together.
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-8">
+          Looking for a Test Engineer with 4.3+ years of experience in Playwright, TypeScript, API Automation, Functional Testing, and AI-Driven QA workflows? Download my PDF resume or connect directly below.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="downloadResumePDF()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition cursor-pointer inline-flex items-center gap-2">
+            Download Resume <span>↓</span>
+          </button>
+          <button onclick="copyEmail()" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-sm font-semibold transition cursor-pointer inline-flex items-center gap-2">
+            <span id="copyBtnLabel">Copy Email Address</span>
+          </button>
+          <a href="https://github.com/rohitnarkhede5949" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-sm font-semibold transition">
+            GitHub Profile (rohitnarkhede5949) ↗
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-sm font-semibold transition">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+      <span>© 2026 Rohit Avinash Narkhede · B.Sc. Computer Science</span>
+      <span>Built with a Quality-First Engineering Mindset</span>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    const consoleSnippets = {
+      ai: [
+        '<p class="text-slate-400">$ node gemini-qa-workbench.js --story=JIRA-402</p>',
+        '<p class="text-violet-400">✓ [Gemini + Copilot] Extracted 14 acceptance rules & edge cases</p>',
+        '<p class="text-emerald-400">✓ [BVA-Synth] Generated positive, negative & boundary payloads</p>',
+        '<p class="text-cyan-400">✓ [CodeGen] Exported Playwright spec + Postman v2.1 collection</p>',
+        '<p class="text-slate-300">→ Release Summary: <span class="text-emerald-400 font-bold">GO FOR PRODUCTION</span></p>'
+      ],
+      ui: [
+        '<p class="text-slate-400">$ npx playwright test --workers=4 --project=browserstack</p>',
+        '<p class="text-emerald-400">✓ [Chromium / Win11] Auth, Checkout & E2E Journeys (18/18)</p>',
+        '<p class="text-emerald-400">✓ [WebKit / macOS] Responsive & Cross-Browser Matrix (16/16)</p>',
+        '<p class="text-cyan-400">✓ [TraceViewer] 0 flaky retries · Avg suite runtime: 42.3s</p>',
+        '<p class="text-slate-300">→ POM Coverage: <span class="text-emerald-400 font-bold">96.4% Critical Flows</span></p>'
+      ],
+      api: [
+        '<p class="text-slate-400">$ newman run microservices-contract.json -e prod-stage.json</p>',
+        '<p class="text-cyan-400">✓ [Schema] OpenAPI JSON Schema assertions passed (32/32)</p>',
+        '<p class="text-emerald-400">✓ [Idempotency] Duplicate transaction replay safely rejected (409)</p>',
+        '<p class="text-violet-400">✓ [REST-Assured] Auth token expiry & RBAC boundaries verified</p>',
+        '<p class="text-slate-300">→ Contract Integrity: <span class="text-emerald-400 font-bold">100% VERIFIED</span></p>'
+      ],
+      stlc: [
+        '<p class="text-slate-400">$ splunk search index=app_prod level=ERROR | stats count by service</p>',
+        '<p class="text-amber-400">✓ [Splunk] Root-cause trace isolated to payment-webhook timeout</p>',
+        '<p class="text-emerald-400">✓ [RTM] Bi-directional traceability synced (Excel + TestRail)</p>',
+        '<p class="text-cyan-400">✓ [IEEE-829] Test Summary & Zephyr defect metrics published</p>',
+        '<p class="text-slate-300">→ Audit Status: <span class="text-emerald-400 font-bold">COMPLIANT</span></p>'
+      ]
+    };
+
+    function switchConsole(key) {
+      const output = document.getElementById('consoleOutput');
+      output.innerHTML = consoleSnippets[key].join('');
+    }
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const techCards = document.querySelectorAll('.tech-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-emerald-600', 'text-white');
+          b.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        btn.classList.add('bg-emerald-600', 'text-white');
+
+        techCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    function copyEmail() {
+      navigator.clipboard.writeText('rohit.narkhede@example.com');
+      const lbl = document.getElementById('copyBtnLabel');
+      lbl.textContent = 'Copied: rohit.narkhede@example.com ✓';
+      setTimeout(() => { lbl.textContent = 'Copy Email Address'; }, 2500);
+    }
+
+    function downloadResumePDF() {
+  // Create an invisible anchor tag to trigger the direct PDF download
+  const link = document.createElement('a');
+  link.href = 'resume.pdf'; // Make sure this matches your exact PDF file name
+  link.download = 'resume.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+  </script>
+</body>
+</html>
